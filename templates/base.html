@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered Health Disease Prediction — Heart Disease & Diabetes risk analysis with machine learning">
+    <title>{% block title %}HealthAI Predictor{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Animated background particles -->
+    <div class="bg-particles" id="bgParticles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <span class="logo-icon">⚕</span>
+                <span class="logo-text">Health<span class="logo-accent">AI</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}" id="nav-home">
+                    <span class="nav-icon">🏠</span> Home
+                </a>
+                <a href="/heart" class="nav-link {% if request.path == '/heart' %}active{% endif %}" id="nav-heart">
+                    <span class="nav-icon">❤️</span> Heart Disease
+                </a>
+                <a href="/diabetes" class="nav-link {% if request.path == '/diabetes' %}active{% endif %}" id="nav-diabetes">
+                    <span class="nav-icon">🩸</span> Diabetes
+                </a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile nav overlay -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay">
+        <div class="mobile-nav-content">
+            <a href="/" class="mobile-nav-link">🏠 Home</a>
+            <a href="/heart" class="mobile-nav-link">❤️ Heart Disease</a>
+            <a href="/diabetes" class="mobile-nav-link">🩸 Diabetes</a>
+        </div>
+    </div>
+
+    <!-- Main content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <p class="footer-text">⚕ HealthAI Predictor — Machine Learning Powered Health Risk Analysis</p>
+                <p class="footer-disclaimer">⚠ This tool is for educational purposes only. Always consult a healthcare professional for medical advice.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

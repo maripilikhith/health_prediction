@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block title %}HealthAI — AI-Powered Health Prediction{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" id="hero">
+    <div class="hero-bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-badge animate-fade-in">
+            <span class="badge-dot"></span>
+            AI-Powered Health Analysis
+        </div>
+        <h1 class="hero-title animate-fade-in-up">
+            Predict Health Risks<br>
+            <span class="gradient-text">Before They Strike</span>
+        </h1>
+        <p class="hero-subtitle animate-fade-in-up delay-1">
+            Advanced machine learning models trained on clinical datasets to predict
+            Heart Disease and Diabetes risk with high accuracy. Get instant insights
+            into your health factors.
+        </p>
+        <div class="hero-stats animate-fade-in-up delay-2">
+            <div class="stat-item">
+                <span class="stat-number" data-count="{{ (model_info.heart_accuracy * 100)|round(1) }}">0</span><span class="stat-suffix">%</span>
+                <span class="stat-label">Heart Model Accuracy</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <span class="stat-number" data-count="{{ (model_info.diabetes_accuracy * 100)|round(1) }}">0</span><span class="stat-suffix">%</span>
+                <span class="stat-label">Diabetes Model Accuracy</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <span class="stat-number" data-count="2">0</span>
+                <span class="stat-label">AI Models</span>
+            </div>
+        </div>
+        <div class="hero-cta animate-fade-in-up delay-3">
+            <a href="/heart" class="btn btn-primary btn-glow" id="cta-heart">
+                <span class="btn-icon">❤️</span> Heart Disease Predictor
+            </a>
+            <a href="/diabetes" class="btn btn-secondary" id="cta-diabetes">
+                <span class="btn-icon">🩸</span> Diabetes Predictor
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section" id="features">
+    <div class="section-container">
+        <div class="section-header animate-on-scroll">
+            <h2 class="section-title">Our <span class="gradient-text">Prediction Models</span></h2>
+            <p class="section-subtitle">Powered by Random Forest ensemble learning, trained on real-world clinical datasets</p>
+        </div>
+
+        <div class="features-grid">
+            <!-- Heart Disease Card -->
+            <div class="feature-card heart-card animate-on-scroll" id="feature-heart">
+                <div class="card-glow heart-glow"></div>
+                <div class="card-header">
+                    <div class="card-icon heart-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                    </div>
+                    <div class="card-badge">{{ (model_info.heart_accuracy * 100)|round(1) }}% Accuracy</div>
+                </div>
+                <h3 class="card-title">Heart Disease Prediction</h3>
+                <p class="card-desc">
+                    Analyze 11 critical cardiac parameters including chest pain type, cholesterol levels,
+                    blood pressure, ECG results, and exercise-induced metrics to predict heart disease risk.
+                </p>
+                <div class="card-features">
+                    <div class="card-feature-item">
+                        <span class="feature-check">✓</span> 11 Clinical Parameters
+                    </div>
+                    <div class="card-feature-item">
+                        <span class="feature-check">✓</span> 1,189 Training Samples
+                    </div>
+                    <div class="card-feature-item">
+                        <span class="feature-check">✓</span> Feature Importance Analysis
+                    </div>
+                    <div class="card-feature-item">
+                        <span class="feature-check">✓</span> Interactive Data Visualizations
+                    </div>
+                    <div class="card-feature-item">
+                        <span class="feature-check">✓</span> Instant Risk Assessment
+                    </div>
+                </div>
+                <div class="card-factors">
+                    <h4 class="factors-title">Top Risk Factors</h4>
+                    <div class="factors-list">
+                        <span class="factor-tag">ST Slope</span>
+                        <span class="factor-tag">Chest Pain</span>
+                        <span class="factor-tag">Oldpeak</span>
+                        <span class="factor-tag">Max Heart Rate</span>
+                        <span class="factor-tag">Cholesterol</span>
+                    </div>
+                </div>
+                <a href="/heart" class="card-btn heart-btn" id="explore-heart">
+                    Explore & Predict
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Diabetes Card -->
+            <div class="feature-card diabetes-card animate-on-scroll" id="feature-diabetes">
+                <div class="card-glow diabetes-glow"></div>
+                <div class="card-header">
+                    <div class="card-icon diabetes-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <div class="card-badge diabetes-badge">{{ (model_info.diabetes_accuracy * 100)|round(1) }}% Accuracy</div>
+                </div>
+                <h3 class="card-title">Diabetes Prediction</h3>
+                <p class="card-desc">
+                    Evaluate 8 key health metrics including glucose levels, BMI, insulin,
+                    blood pressure, and genetic factors to predict diabetes risk with machine learning.
+                </p>
+                <div class="card-features">
+                    <div class="card-feature-item">
+                        <span class="feature-check diabetes-check">✓</span> 8 Health Metrics
+                    </div>
+                    <div class="card-feature-item">
+                        <span class="feature-check diabetes-check">✓</span> 768 Training Samples
+                    </div>
+                    <div class="card-feature-item">
+                        <span class="feature-check diabetes-check">✓</span> Feature Importance Analysis
+                    </div>
+                    <div class="card-feature-item">
+                        <span class="feature-check diabetes-check">✓</span> Interactive Data Visualizations
+                    </div>
+                    <div class="card-feature-item">
+                        <span class="feature-check diabetes-check">✓</span> Instant Risk Assessment
+                    </div>
+                </div>
+                <div class="card-factors">
+                    <h4 class="factors-title">Top Risk Factors</h4>
+                    <div class="factors-list">
+                        <span class="factor-tag diabetes-tag">Glucose</span>
+                        <span class="factor-tag diabetes-tag">BMI</span>
+                        <span class="factor-tag diabetes-tag">Age</span>
+                        <span class="factor-tag diabetes-tag">Pedigree</span>
+                        <span class="factor-tag diabetes-tag">Pregnancies</span>
+                    </div>
+                </div>
+                <a href="/diabetes" class="card-btn diabetes-btn" id="explore-diabetes">
+                    Explore & Predict
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-section" id="how-it-works">
+    <div class="section-container">
+        <div class="section-header animate-on-scroll">
+            <h2 class="section-title">How It <span class="gradient-text">Works</span></h2>
+            <p class="section-subtitle">Simple 3-step process to get your health risk assessment</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card animate-on-scroll">
+                <div class="step-number">01</div>
+                <div class="step-icon">📋</div>
+                <h3 class="step-title">Enter Your Data</h3>
+                <p class="step-desc">Fill in your clinical health parameters in the easy-to-use form with guided input fields</p>
+            </div>
+            <div class="step-connector animate-on-scroll">
+                <svg width="80" height="20" viewBox="0 0 80 20"><path d="M0 10h60l-8-8M60 10l-8 8" stroke="currentColor" stroke-width="2" fill="none" opacity="0.3"/></svg>
+            </div>
+            <div class="step-card animate-on-scroll">
+                <div class="step-number">02</div>
+                <div class="step-icon">🤖</div>
+                <h3 class="step-title">AI Analysis</h3>
+                <p class="step-desc">Our Random Forest model analyzes your data against thousands of clinical records</p>
+            </div>
+            <div class="step-connector animate-on-scroll">
+                <svg width="80" height="20" viewBox="0 0 80 20"><path d="M0 10h60l-8-8M60 10l-8 8" stroke="currentColor" stroke-width="2" fill="none" opacity="0.3"/></svg>
+            </div>
+            <div class="step-card animate-on-scroll">
+                <div class="step-number">03</div>
+                <div class="step-icon">📊</div>
+                <h3 class="step-title">Get Results</h3>
+                <p class="step-desc">Receive instant risk percentage, risk level, and top contributing factors</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

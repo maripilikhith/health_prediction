@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Heart Disease Prediction — HealthAI{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header heart-header">
+    <div class="page-header-bg">
+        <div class="orb orb-1 heart-orb"></div>
+        <div class="orb orb-2 heart-orb"></div>
+    </div>
+    <div class="page-header-content">
+        <div class="page-badge animate-fade-in">❤️ Heart Disease Analysis</div>
+        <h1 class="page-title animate-fade-in-up">Heart Disease <span class="gradient-text-heart">Prediction</span></h1>
+        <p class="page-subtitle animate-fade-in-up delay-1">
+            AI model trained on 1,189 clinical records with <strong>{{ (model_info.heart_accuracy * 100)|round(1) }}% accuracy</strong>.
+            Enter your health parameters below to get instant risk analysis.
+        </p>
+    </div>
+</section>
+
+<!-- Top Factors Section -->
+<section class="factors-section section-container">
+    <div class="section-header animate-on-scroll">
+        <h2 class="section-title">Key <span class="gradient-text-heart">Risk Factors</span></h2>
+        <p class="section-subtitle">These features have the most impact on heart disease prediction</p>
+    </div>
+    <div class="factors-bar-grid animate-on-scroll">
+        {% for name, value in top_factors.items() %}
+        <div class="factor-bar-item">
+            <div class="factor-bar-header">
+                <span class="factor-bar-name">{{ name }}</span>
+                <span class="factor-bar-value">{{ (value * 100)|round(1) }}%</span>
+            </div>
+            <div class="factor-bar-track">
+                <div class="factor-bar-fill heart-fill" style="--target-width: {{ (value * 100)|round(1) }}%"></div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Prediction Form Section -->
+<section class="prediction-section section-container" id="predict">
+    <div class="section-header animate-on-scroll">
+        <h2 class="section-title">Make a <span class="gradient-text-heart">Prediction</span></h2>
+        <p class="section-subtitle">Enter the patient's clinical parameters to predict heart disease risk</p>
+    </div>
+
+    <div class="prediction-layout">
+        <!-- Form -->
+        <div class="form-card animate-on-scroll" id="heart-form-card">
+            <form id="heartPredictionForm" class="prediction-form">
+                <div class="form-grid">
+                    {% for field in fields %}
+                    <div class="form-group">
+                        <label for="heart_{{ field.name }}" class="form-label">
+                            {{ field.label }}
+                            <span class="form-tooltip" title="{{ field.desc }}">ⓘ</span>
+                        </label>
+                        {% if field.type == 'select' %}
+                        <select name="{{ field.name }}" id="heart_{{ field.name }}" class="form-input form-select" required>
+                            <option value="" disabled selected>Select...</option>
+                            {% for val, label in field.options %}
+                            <option value="{{ val }}">{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                        {% else %}
+                        <input type="number" name="{{ field.name }}" id="heart_{{ field.name }}"
+                               class="form-input" placeholder="{{ field.placeholder }}"
+                               min="{{ field.min }}" max="{{ field.max }}" step="{{ field.step }}" required>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                <button type="submit" class="btn btn-primary btn-glow btn-predict heart-btn-predict" id="heart-predict-btn">
+                    <span class="btn-icon">🔬</span> Predict Heart Disease Risk
+                </button>
+            </form>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="result-card animate-on-scroll" id="heartResultCard" style="display:none;">
+            <div class="result-header">
+                <h3 class="result-title">Prediction Result</h3>
+                <button class="result-close" id="heartResultClose">✕</button>
+            </div>
+            <div class="result-body">
+                <div class="gauge-container">
+                    <svg class="gauge-svg" viewBox="0 0 200 200">
+                        <circle class="gauge-bg" cx="100" cy="100" r="85" />
+                        <circle class="gauge-fill heart-gauge" cx="100" cy="100" r="85" id="heartGaugeFill" />
+                    </svg>
+                    <div class="gauge-text">
+                        <span class="gauge-value" id="heartGaugeValue">0</span>
+                        <span class="gauge-percent">%</span>
+                        <span class="gauge-label">Risk</span>
+                    </div>
+                </div>
+                <div class="result-level" id="heartRiskLevel">
+                    <span class="level-badge" id="heartLevelBadge">—</span>
+                </div>
+                <div class="result-factors" id="heartResultFactors">
+                    <h4 class="factors-result-title">Top Contributing Factors</h4>
+                    <div class="factors-result-list" id="heartFactorsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Data Visualization Section -->
+<section class="graphs-section section-container" id="graphs">
+    <div class="section-header animate-on-scroll">
+        <h2 class="section-title">Data <span class="gradient-text-heart">Visualizations</span></h2>
+        <p class="section-subtitle">Explore the dataset through interactive graphs and understand feature relationships</p>
+    </div>
+    <div class="graphs-grid">
+        {% for graph in graphs %}
+        <div class="graph-card animate-on-scroll" id="heart-graph-{{ loop.index }}">
+            <div class="graph-header">
+                <h3 class="graph-title">{{ graph.title }}</h3>
+                <p class="graph-desc">{{ graph.desc }}</p>
+            </div>
+            <div class="graph-image-container">
+                <img src="{{ url_for('static', filename='graphs/' + graph.file) }}"
+                     alt="{{ graph.title }}" class="graph-image" loading="lazy">
+                <div class="graph-overlay">
+                    <button class="graph-zoom-btn" data-url="{{ url_for('static', filename='graphs/' + graph.file) }}" data-title="{{ graph.title }}" onclick="openGraphModal(this.dataset.url, this.dataset.title)">
+                        🔍 View Full Size
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Graph Modal -->
+<div class="graph-modal" id="graphModal">
+    <div class="graph-modal-content">
+        <button class="graph-modal-close" id="graphModalClose">✕</button>
+        <h3 class="graph-modal-title" id="graphModalTitle"></h3>
+        <img src="" alt="" class="graph-modal-image" id="graphModalImage">
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    initPredictionForm('heartPredictionForm', '/heart/predict', 'heart');
+</script>
+{% endblock %}

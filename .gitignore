@@ -1,0 +1,34 @@
+# ── Python ──────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+
+# ── Virtual Environments ─────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── Jupyter Notebooks ────────────────────────────────
+notebooks/
+*.ipynb
+.ipynb_checkpoints/
+
+# ── OS / Editor ──────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# ── Environment Variables ────────────────────────────
+.env
+.env.*
+
+# ── Misc stray files ─────────────────────────────────
+*.txt.bak
+I GAVE YOU TWO DATASETS ONE IS HEAR.txt
